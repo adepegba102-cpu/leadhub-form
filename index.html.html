@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry form</title>
+<style>
+  :root {
+    --paper: #f6f7f4;
+    --ink: #1c2826;
+    --muted: #5d6b68;
+    --line: #cfd6d2;
+    --accent: #1d5c52;
+    --accent-ink: #ffffff;
+    --warn: #8a3b12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .intro { color: var(--muted); margin: 0 0 1.75rem; }
+  label { display: block; font-weight: 600; margin: 1.25rem 0 .35rem; }
+  .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
+  input, select {
+    width: 100%;
+    font: inherit;
+    padding: .7rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .privacy {
+    margin-top: 1.75rem;
+    padding: .8rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: #e9efec;
+    font-size: .95rem;
+  }
+  button {
+    margin-top: 1.75rem;
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    padding: .85rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  #problem { color: var(--warn); font-weight: 600; margin-top: 1rem; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>New enquiry</h1>
+  <p class="intro">Fill this in for each person who enquires, whether they came through the website, WhatsApp or the front desk.</p>
+
+  <form id="enquiry" method="GET">
+    <input type="hidden" name="key" value="4f9f8b916195">
+    <label for="name">Full name</label>
+    <input id="name" name="name" type="text" required autocomplete="name">
+
+    <label for="phone">Phone number</label>
+    <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="0803 555 1234">
+
+    <label for="town">Town</label>
+    <select id="town" name="town" required>
+      <option value="" selected disabled>Choose a town</option>
+      <option>Ibadan</option>
+      <option>Ogbomoso</option>
+      <option>Oyo</option>
+      <option value="Other">Another town</option>
+    </select>
+
+    <label for="service">Service wanted</label>
+    <select id="service" name="service" required>
+      <option value="" selected disabled>Choose a service</option>
+      <option>Back pain</option>
+      <option>Neck pain</option>
+      <option>Knee pain</option>
+      <option>Shoulder pain</option>
+      <option>Sports injury</option>
+      <option>Other</option>
+    </select>
+
+    <label for="preferred_clinic">Preferred clinic <span class="hint">(optional)</span></label>
+    <select id="preferred_clinic" name="preferred_clinic">
+      <option value="" selected>No preference</option>
+      <option>Ibadan</option>
+      <option>Ogbomoso</option>
+      <option>Oyo</option>
+    </select>
+
+    <label for="channel">How did they contact you?</label>
+    <select id="channel" name="channel" required>
+      <option selected>Website</option>
+      <option>WhatsApp</option>
+      <option>Walk-in</option>
+    </select>
+
+    <label for="reason">What do they want?</label>
+    <select id="reason" name="reason" required>
+      <option value="" selected disabled>Choose one</option>
+      <option value="Book">Book an appointment</option>
+      <option value="Ask price">Ask the price</option>
+      <option value="Other">Something else</option>
+    </select>
+
+    <p class="privacy">Please do not type any illness details here. Keep long messages on WhatsApp.</p>
+
+    <button type="submit">Send enquiry</button>
+    <p id="problem" role="alert"></p>
+  </form>
+</main>
+
+<script>
+  // Paste your n8n webhook address between the quote marks below.
+  // For testing use the Test URL. Later, use the Production URL.
+  const WEBHOOK_URL = "https://samsamsamsam.app.n8n.cloud/webhook/1eb794c8-0a20-4743-b015-6215594da6a1";
+
+  const form = document.getElementById("enquiry");
+  const problem = document.getElementById("problem");
+
+  form.addEventListener("submit", function (event) {
+    if (WEBHOOK_URL.indexOf("http") !== 0) {
+      event.preventDefault();
+      problem.textContent = "The webhook address has not been added yet. Open this file in a text editor and paste it in.";
+      return;
+    }
+    form.action = WEBHOOK_URL;
+  });
+</script>
+</body>
+</html>
